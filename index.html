@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#080d18">
+<title>STREET LEGENDS — Racing & Custom</title>
+<style>
+:root{--bg:#080d18;--panel:#101a2b;--panel2:#142239;--line:#243650;--blue:#28b8ff;--cyan:#65e6ff;--text:#f3f7ff;--muted:#91a3bd;--gold:#ffc857;--green:#67e6a5}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,Arial,sans-serif;min-height:100%;}body{background:radial-gradient(circle at 80% -10%,#17375a 0,transparent 34%),linear-gradient(160deg,#080d18,#0a1220 60%,#080d18)}
+button{font:inherit;cursor:pointer;border:0;color:inherit} .app{max-width:1100px;margin:auto;padding:14px 14px 90px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 2px 18px}
+.brand{font-weight:1000;letter-spacing:2px;font-size:19px;line-height:1}.brand span{color:var(--blue)}.subbrand{font-size:9px;color:var(--muted);letter-spacing:3px;margin-top:5px}
+.stats{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}.pill{background:#101d30;border:1px solid var(--line);border-radius:999px;padding:8px 11px;font-size:12px;font-weight:800}.pill b{color:var(--gold)}
+.hero{border:1px solid #294360;border-radius:22px;padding:22px;background:linear-gradient(115deg,#142b46,#0d1728 65%,#10283a);position:relative;overflow:hidden;min-height:160px}
+.hero:after{content:"SL";position:absolute;right:10px;bottom:-42px;font-size:170px;font-weight:1000;color:#ffffff08;letter-spacing:-15px}
+.eyebrow{font-size:10px;letter-spacing:2px;color:var(--cyan);font-weight:900}.hero h1{font-size:clamp(25px,6vw,42px);line-height:1.02;margin:9px 0 8px;max-width:580px}.hero p{color:#b6c5d8;font-size:13px;max-width:460px;line-height:1.5;margin:0}.hero .cta{margin-top:16px}
+.primary,.secondary,.danger{padding:11px 15px;border-radius:12px;font-weight:900;font-size:12px;letter-spacing:.4px}.primary{background:linear-gradient(120deg,#26baff,#197ee9);color:#04101d;box-shadow:0 7px 22px #168ce544}.secondary{background:#1a2b43;border:1px solid #34506f}.danger{background:#4b1f2b;border:1px solid #813449}
+.nav{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:14px 0}.nav button{background:#101a2a;border:1px solid var(--line);border-radius:13px;padding:11px 5px;color:var(--muted);font-size:11px;font-weight:900}.nav button.active{background:#15314c;border-color:var(--blue);color:white;box-shadow:inset 0 0 0 1px #28b8ff33}
+.page{display:none}.page.active{display:block}.section-head{display:flex;justify-content:space-between;align-items:end;gap:10px;margin:20px 2px 12px}.section-head h2{margin:0;font-size:20px}.section-head p{margin:4px 0 0;color:var(--muted);font-size:11px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.card{background:linear-gradient(145deg,#142238,#0e1828);border:1px solid var(--line);border-radius:17px;padding:13px;min-width:0}.car-art{height:105px;border-radius:12px;background:radial-gradient(ellipse at 50% 80%,#234967,#101a2a 70%);display:grid;place-items:center;overflow:hidden}.car-art svg{width:95%;height:90px;filter:drop-shadow(0 8px 6px #0009)}.card h3{font-size:14px;margin:10px 0 3px}.muted{color:var(--muted);font-size:11px}.price{color:var(--gold);font-weight:900;font-size:12px}.row{display:flex;align-items:center;justify-content:space-between;gap:8px}.card button{margin-top:10px;width:100%}
+.garage-preview{border:1px solid var(--line);border-radius:18px;background:radial-gradient(ellipse at 50% 90%,#1c4965,#101a2a 65%);padding:10px;min-height:190px;display:grid;place-items:center}.garage-preview svg{width:100%;max-width:560px;height:170px;filter:drop-shadow(0 14px 8px #0009)}
+.custom-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.avatar-stage{background:radial-gradient(circle at 50% 30%,#28445f,#101a2b 68%);border:1px solid var(--line);border-radius:18px;min-height:330px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}.avatar-stage:before{content:"";position:absolute;width:190px;height:190px;border-radius:50%;background:#28b8ff12;top:45px}
+.avatar{position:relative;width:150px;height:260px;z-index:1;display:flex;flex-direction:column;align-items:center;filter:drop-shadow(0 10px 9px #0008)}
+.hair{width:77px;height:38px;border-radius:48% 48% 25% 25%;position:absolute;top:8px;background:#25212a;z-index:4}
+.head{width:69px;height:83px;border-radius:42% 42% 46% 46%;background:#c98960;position:absolute;top:24px;border:2px solid #8f5c43}
+.ear{position:absolute;width:13px;height:21px;background:#c98960;border-radius:50%;top:55px}.ear.l{left:35px}.ear.r{right:35px}
+.eye{position:absolute;width:6px;height:4px;background:#1b2633;border-radius:50%;top:60px;z-index:5}.eye.l{left:61px}.eye.r{right:61px}
+.nose{position:absolute;top:67px;width:5px;height:8px;border-radius:50%;border-right:1px solid #8f5c43;z-index:5}
+.mouth{position:absolute;top:78px;width:15px;height:6px;border-bottom:2px solid #713e39;border-radius:50%;z-index:5}
+.neck{position:absolute;top:99px;width:25px;height:25px;background:#b97855;z-index:1}
+.body{position:absolute;top:113px;width:104px;height:83px;border-radius:23px 23px 9px 9px;background:#177bc0;z-index:2}
+.arm{position:absolute;top:121px;width:25px;height:77px;border-radius:14px;background:#c98960;z-index:1}.arm.l{left:13px;transform:rotate(8deg)}.arm.r{right:13px;transform:rotate(-8deg)}
+.pants{position:absolute;top:190px;width:94px;height:52px;background:#202c40;clip-path:polygon(5% 0,95% 0,87% 100%,53% 100%,49% 24%,44% 100%,12% 100%);z-index:3}
+.shoe{position:absolute;top:238px;width:42px;height:15px;border-radius:8px 12px 5px 5px;background:#f2f4f8;z-index:4}.shoe.l{left:34px}.shoe.r{right:34px}
+.acc{position:absolute;top:26px;z-index:6;font-size:23px}
+.avatar-label{position:absolute;bottom:12px;font-size:10px;letter-spacing:2px;color:#a9c5df;font-weight:900}
+.editor{display:flex;flex-direction:column;gap:9px}.editor-box{background:#101a2a;border:1px solid var(--line);border-radius:15px;padding:12px}.editor-box h3{font-size:12px;margin:0 0 9px;color:#dceaff}.options{display:flex;gap:7px;flex-wrap:wrap}.opt{background:#1a2a40;border:1px solid #2b405b;border-radius:10px;padding:8px 10px;font-size:11px;font-weight:800;color:#c4d2e4}.opt.selected{border-color:var(--blue);background:#143653;color:white;box-shadow:inset 0 0 0 1px #28b8ff44}.swatch{width:27px;height:27px;border-radius:50%;border:2px solid #ffffff55;padding:0}.swatch.selected{outline:2px solid var(--cyan);outline-offset:2px}
+.race-wrap{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#0d1725}.race-hud{display:flex;justify-content:space-between;padding:11px 13px;background:#101e30;font-size:12px;font-weight:900}.race-canvas{display:block;width:100%;height:auto;aspect-ratio:360/520;background:#111}.race-controls{display:flex;justify-content:space-between;gap:12px;padding:12px}.control-btn{width:72px;height:58px;border-radius:15px;background:#1b3450;border:1px solid #3d648a;font-size:22px;font-weight:900;touch-action:none}.control-btn:active{background:#167fb9}.race-message{text-align:center;color:var(--muted);font-size:11px;padding:0 12px 12px}
+.progress{height:8px;background:#26364a;border-radius:99px;overflow:hidden;margin-top:7px}.progress i{display:block;height:100%;background:linear-gradient(90deg,#1c91e7,#65e6ff);border-radius:99px}
+.toast{position:fixed;left:50%;bottom:85px;transform:translateX(-50%);background:#e9f7ff;color:#071321;padding:11px 16px;border-radius:12px;font-size:12px;font-weight:900;box-shadow:0 8px 30px #0008;display:none;z-index:50;max-width:90%;text-align:center}
+.bottom-note{text-align:center;color:#667b96;font-size:10px;margin:24px 0 0}
+@media(min-width:720px){.grid{grid-template-columns:repeat(3,1fr)}.nav{grid-template-columns:repeat(7,1fr)}.nav button{padding:13px}.app{padding-top:22px}.custom-layout{grid-template-columns:1fr 1fr}.avatar-stage{min-height:420px}.avatar{transform:scale(1.2)}}
+@media(max-width:420px){.custom-layout{grid-template-columns:1fr}.avatar-stage{min-height:310px}.nav button{font-size:10px}.stats .pill{padding:7px 8px;font-size:10px}.hero{padding:18px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+ <div><div class="brand">STREET <span>LEGENDS</span></div><div class="subbrand">RACING • CUSTOM • CAREER</div></div>
+ <div class="stats"><div class="pill">💰 <b id="money">2,500</b></div><div class="pill">⭐ LV <b id="level">1</b></div></div>
+</header>
+<section class="hero">
+ <div class="eyebrow">WELCOME TO THE STREETS</div>
+ <h1>BUILD YOUR RIDE.<br>OWN THE NIGHT.</h1>
+ <p>Bangun reputasimu, modifikasi kendaraan, buat karakter sendiri, dan taklukkan lintasan.</p>
+ <button class="primary cta" onclick="showPage('race')">▶ MULAI BALAP</button>
+</section>
+<nav class="nav" aria-label="Menu utama">
+ <button class="active" data-page="home" onclick="showPage('home')">⌂ HOME</button>
+ <button data-page="garage" onclick="showPage('garage')">🚘 GARAGE</button>
+ <button data-page="character" onclick="showPage('character')">🧍 KARAKTER</button>
+ <button data-page="custom" onclick="showPage('custom')">🎨 CUSTOM</button>
+ <button data-page="race" onclick="showPage('race')">🏁 RACE</button>
+ <button data-page="career" onclick="showPage('career')">🏆 CAREER</button>
+ <button data-page="profile" onclick="showPage('profile')">👤 PROFIL</button>
+</nav>
+
+<main>
+<section id="home" class="page active">
+ <div class="section-head"><div><h2>Command Center</h2><p>Ringkasan perjalanan balapmu.</p></div><span class="eyebrow">SEASON 01</span></div>
+ <div class="grid">
+  <div class="card"><div class="muted">TOTAL RACE</div><h2 id="homeRaces">0</h2><div class="muted">Pertandingan dimainkan</div></div>
+  <div class="card"><div class="muted">TOTAL MENANG</div><h2 id="homeWins">0</h2><div class="muted">Kemenanganmu</div></div>
+  <div class="card"><div class="muted">REPUTASI</div><h2 id="homeXP">0 XP</h2><div class="muted">Terus naik level</div></div>
+ </div>
+ <div class="section-head"><div><h2>Quick Actions</h2><p>Pilih aktivitas berikutnya.</p></div></div>
+ <div class="grid">
+  <div class="card"><div style="font-size:30px">🏁</div><h3>Street Race</h3><p class="muted">Uji kemampuan di lintasan.</p><button class="primary" onclick="showPage('race')">PLAY NOW</button></div>
+  <div class="card"><div style="font-size:30px">🧍</div><h3>Character Studio</h3><p class="muted">Buat gaya khas pembalapmu.</p><button class="secondary" onclick="showPage('character')">EDIT CHARACTER</button></div>
+  <div class="card"><div style="font-size:30px">🚘</div><h3>My Garage</h3><p class="muted">Lihat mobil dan koleksimu.</p><button class="secondary" onclick="showPage('garage')">OPEN GARAGE</button></div>
+ </div>
+ <div class="section-head"><div><h2>Progress Level</h2><p id="xpLabel">0 / 100 XP menuju level berikutnya</p></div></div>
+ <div class="progress"><i id="xpBar" style="width:0%"></i></div>
+</section>
+
+<section id="garage" class="page">
+ <div class="section-head"><div><h2>My Garage</h2><p>Pilih kendaraan untuk dibawa ke lintasan.</p></div><span class="eyebrow">CAR COLLECTION</span></div>
+ <div class="garage-preview" id="mainCarPreview"></div>
+ <div class="section-head"><div><h2>Available Cars</h2><p>Mobil demo dengan karakter performa berbeda.</p></div></div>
+ <div class="grid" id="carList"></div>
+</section>
+
+<section id="character" class="page">
+ <div class="section-head"><div><h2>Character Studio</h2><p>Rancang pembalapmu dari kepala sampai kaki.</p></div><span class="eyebrow">AVATAR DESIGNER</span></div>
+ <div class="custom-layout">
+  <div class="avatar-stage">
+   <div class="avatar" id="avatar">
+    <div class="hair" id="avHair"></div><div class="head" id="avHead"></div><div class="ear l"></div><div class="ear r"></div>
+    <div class="eye l"></div><div class="eye r"></div><div class="nose"></div><div class="mouth"></div>
+    <div class="neck"></div><div class="arm l" id="armL"></div><div class="arm r" id="armR"></div>
+    <div class="body" id="avTop"></div><div class="pants" id="avPants"></div>
+    <div class="shoe l" id="shoeL"></div><div class="shoe r" id="shoeR"></div><div class="acc" id="avAcc"></div>
+   </div>
+   <div class="avatar-label" id="avatarName">YOUR DRIVER</div>
+  </div>
+  <div class="editor">
+   <div class="editor-box"><h3>① SKIN TONE</h3><div class="options" id="skinOptions"></div></div>
+   <div class="editor-box"><h3>② HAIRSTYLE</h3><div class="options" id="hairOptions"></div></div>
+   <div class="editor-box"><h3>③ HAIR COLOR</h3><div class="options" id="hairColors"></div></div>
+   <div class="editor-box"><h3>④ HEAD ACCESSORIES</h3><div class="options" id="accessoryOptions"></div></div>
+   <div class="editor-box"><h3>⑤ TOP / JACKET</h3><div class="options" id="topOptions"></div></div>
+   <div class="editor-box"><h3>⑥ PANTS</h3><div class="options" id="pantsOptions"></div></div>
+   <div class="editor-box"><h3>⑦ SHOES</h3><div class="options" id="shoeOptions"></div></div>
+   <div class="editor-box"><h3>⑧ DRIVER NAME</h3><input id="driverName" maxlength="16" value="YOUR DRIVER" style="width:100%;background:#0b1422;border:1px solid #30445f;border-radius:9px;padding:10px;color:white"></div>
+   <button class="primary" onclick="saveCharacter()">SAVE CHARACTER</button>
+   <button class="secondary" onclick="resetCharacter()">RESET LOOK</button>
+  </div>
+ </div>
+</section>
+
+<section id="custom" class="page">
+ <div class="section-head"><div><h2>Car Customization</h2><p>Ubah warna kendaraan pilihanmu.</p></div></div>
+ <div class="garage-preview" id="customPreview"></div>
+ <div class="card" style="margin-top:12px"><h3>Paint Shop</h3><p class="muted">Pilih warna bodi mobil. Perubahan langsung terlihat.</p><div class="options" id="carColors" style="margin-top:12px"></div><p class="muted" style="margin-top:14px">Warna yang dipilih tersimpan di garasimu.</p></div>
+</section>
+
+<section id="race" class="page">
+ <div class="section-head"><div><h2>Street Race</h2><p>Hindari lalu lintas dan bertahan selama mungkin.</p></div><span class="eyebrow">ENDLESS SPRINT</span></div>
+ <div class="race-wrap">
+  <div class="race-hud"><span>🏁 DISTANCE: <b id="distance">0</b> m</span><span>⭐ SCORE: <b id="score">0</b></span><span>❤️ <b id="lives">3</b></span></div>
+  <canvas id="game" class="race-canvas" width="360" height="520"></canvas>
+  <div class="race-controls"><button class="control-btn" id="leftBtn" aria-label="Belok kiri">◀</button><button class="control-btn" id="startBtn" style="width:auto;flex:1;font-size:13px">START RACE</button><button class="control-btn" id="rightBtn" aria-label="Belok kanan">▶</button></div>
+  <div class="race-message" id="raceMessage">Tekan START RACE. Gunakan tombol kiri dan kanan untuk menghindari mobil lain.</div>
+ </div>
+</section>
+
+<section id="career" class="page">
+ <div class="section-head"><div><h2>Career Mode</h2><p>Selesaikan tantangan untuk mendapat hadiah.</p></div></div>
+ <div class="grid">
+  <div class="card"><div class="eyebrow">MISSION 01</div><h3>First Drive</h3><p class="muted">Selesaikan satu balapan.</p><div class="price">Reward: 500 coins + 50 XP</div><button class="secondary" onclick="showPage('race')">GO TO RACE</button></div>
+  <div class="card"><div class="eyebrow">MISSION 02</div><h3>Road Rookie</h3><p class="muted">Kumpulkan skor 500 dalam satu balapan.</p><div class="price">Reward: 750 coins + 80 XP</div><button class="secondary" onclick="showPage('race')">GO TO RACE</button></div>
+  <div class="card"><div class="eyebrow">MISSION 03</div><h3>Style Icon</h3><p class="muted">Simpan karakter buatanmu.</p><div class="price">Reward: 300 coins + 40 XP</div><button class="secondary" onclick="showPage('character')">OPEN STUDIO</button></div>
+ </div>
+ <p class="muted">Misi pada versi demo ini menjadi panduan tantangan. Hadiah balapan diberikan otomatis berdasarkan hasil permainan.</p>
+</section>
+
+<section id="profile" class="page">
+ <div class="section-head"><div><h2>Driver Profile</h2><p>Identitas dan statistik pembalap.</p></div></div>
+ <div class="card">
+  <div class="row"><div><div class="eyebrow">STREET LEGENDS DRIVER</div><h2 id="profileName">YOUR DRIVER</h2><p class="muted">Rookie Racer • Season 01</p></div><div style="font-size:48px">🏎️</div></div>
+  <div class="grid" style="margin-top:14px">
+   <div><div class="muted">LEVEL</div><h2 id="profileLevel">1</h2></div>
+   <div><div class="muted">RACES</div><h2 id="profileRaces">0</h2></div>
+   <div><div class="muted">WINS</div><h2 id="profileWins">0</h2></div>
+  </div>
+  <button class="danger" onclick="resetAll()">RESET ALL PROGRESS</button>
+ </div>
+</section>
+</main>
+<div class="bottom-note">STREET LEGENDS • DEMO BUILD 1.0 • Made for the streets</div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const defaults={money:2500,xp:0,level:1,races:0,wins:0,selectedCar:0,carColor:"#21a9ee",character:{skin:"#c98960",hair:"Classic",hairColor:"#25212a",accessory:"None",top:"#177bc0",pants:"#202c40",shoe:"#f2f4f8",name:"YOUR DRIVER"}};
+let state;
+try{state={...defaults,...JSON.parse(localStorage.getItem("streetLegendsSave")||"{}")};state.character={...defaults.character,...(JSON.parse(localStorage.getItem("streetLegendsSave")||"{}").character||{})}}catch(e){state=structuredClone(defaults)}
+const cars=[
+ {name:"Vortex R",type:"Street Sport",price:0,power:180,color:"#21a9ee"},
+ {name:"Night Runner",type:"Urban Coupe",price:1800,power:220,color:"#e84c68"},
+ {name:"Apex GT",type:"Track Machine",price:3500,power:280,color:"#e7b84d"},
+ {name:"Phantom X",type:"Supercar",price:7000,power:350,color:"#9b79ed"}
+];
+let owned=[0];try{owned=JSON.parse(localStorage.getItem("slOwned")||"[0]")}catch(e){}
+function save(){localStorage.setItem("streetLegendsSave",JSON.stringify(state));localStorage.setItem("slOwned",JSON.stringify(owned));updateUI()}
+function fmt(n){return Math.floor(n).toLocaleString("en-US")}
+function toast(t){let el=document.getElementById("toast");el.textContent=t;el.style.display="block";clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.style.display="none",1900)}
+function showPage(id){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));if(id==="garage")renderCars();if(id==="custom")renderCustom();if(id==="character")renderAvatar();if(id==="race")drawIdle()}
+function carSVG(color){return `<svg viewBox="0 0 420 180" aria-label="Sports car"><defs><linearGradient id="paint" x1="0" x2="0" y1="0" y2="1"><stop stop-color="${color}" /><stop offset="1" stop-color="#10253b"/></linearGradient></defs><ellipse cx="210" cy="148" rx="155" ry="15" fill="#0008"/><path d="M54 119 L77 91 Q95 82 137 76 L174 38 Q190 24 238 30 L291 45 Q314 53 338 91 L365 103 Q382 111 379 132 L365 143 L53 143 Q39 134 54 119Z" fill="url(#paint)" stroke="#a9eaff" stroke-width="3"/><path d="M151 77 L183 43 Q195 34 235 38 L277 49 L307 82Z" fill="#142b40" stroke="#9cdfff" stroke-width="3"/><path d="M219 39 L222 79" stroke="#77c9ed" stroke-width="3"/><path d="M70 111 L119 106 M321 105 L363 113" stroke="#e9f8ff" stroke-width="5" stroke-linecap="round"/><circle cx="112" cy="139" r="25" fill="#080d18" stroke="#8095aa" stroke-width="7"/><circle cx="112" cy="139" r="10" fill="#c5d3df"/><circle cx="323" cy="139" r="25" fill="#080d18" stroke="#8095aa" stroke-width="7"/><circle cx="323" cy="139" r="10" fill="#c5d3df"/><path d="M175 88 L263 88" stroke="#fff8" stroke-width="3"/></svg>`}
+function renderCars(){document.getElementById("carList").innerHTML=cars.map((c,i)=>{let own=owned.includes(i);return `<div class="card"><div class="car-art">${carSVG(i===state.selectedCar?state.carColor:c.color)}</div><h3>${c.name}</h3><div class="row"><span class="muted">${c.type}</span><span class="price">${c.power} HP</span></div><div class="row" style="margin-top:8px"><span class="muted">${own?"OWNED":"LOCKED"}</span><span class="price">${own?"":fmt(c.price)+" coins"}</span></div><button class="${own?"secondary":"primary"}" onclick="selectCar(${i})">${own?(state.selectedCar===i?"SELECTED":"SELECT CAR"):"BUY CAR"}</button></div>`}).join("");document.getElementById("mainCarPreview").innerHTML=carSVG(state.carColor)}
+function selectCar(i){if(owned.includes(i)){state.selectedCar=i;state.carColor=cars[i].color;save();renderCars();toast(cars[i].name+" selected!")}else if(state.money>=cars[i].price){state.money-=cars[i].price;owned.push(i);state.selectedCar=i;state.carColor=cars[i].color;save();renderCars();toast("Mobil berhasil dibeli!")}else toast("Uang belum cukup!")}
+const colorSet=["#21a9ee","#e84c68","#e7b84d","#9b79ed","#65c58a","#e9edf5","#252b37","#ff7b35"];
+function renderCustom(){document.getElementById("customPreview").innerHTML=carSVG(state.carColor);document.getElementById("carColors").innerHTML=colorSet.map(c=>`<button class="swatch ${state.carColor===c?"selected":""}" style="background:${c}" onclick="setCarColor('${c}')" aria-label="Pilih warna ${c}"></button>`).join("")}
+function setCarColor(c){state.carColor=c;save();renderCustom();renderCars()}
+function options(id,items,current,fn){document.getElementById(id).innerHTML=items.map(x=>`<button class="opt ${current===x.v?"selected":""}" onclick="setChar('${fn}','${String(x.v).replace(/'/g,"")}')">${x.t}</button>`).join("")}
+function renderAvatar(){let c=state.character;document.getElementById("avHead").style.background=c.skin;document.querySelectorAll(".ear,.arm").forEach(e=>e.style.background=c.skin);document.getElementById("avHair").style.background=c.hairColor;let hairShapes={Classic:"48% 48% 25% 25%",Spiky:"12% 12% 15% 15%",Curly:"50% 50% 45% 45%",Buzz:"45% 45% 15% 15%",Long:"48% 48% 20% 20%"};document.getElementById("avHair").style.borderRadius=hairShapes[c.hair]||hairShapes.Classic;document.getElementById("avHair").style.height=c.hair==="Buzz"?"20px":c.hair==="Spiky"?"32px":"38px";document.getElementById("avTop").style.background=c.top;document.getElementById("avPants").style.background=c.pants;document.getElementById("shoeL").style.background=c.shoe;document.getElementById("shoeR").style.background=c.shoe;document.getElementById("avAcc").textContent=({None:"",Cap:"🧢",Headphones:"🎧",Crown:"👑",Glasses:"🕶️",Beanie:"🧶"})[c.accessory]||"";document.getElementById("avatarName").textContent=(c.name||"YOUR DRIVER").toUpperCase();document.getElementById("driverName").value=c.name;
+ options("skinOptions",[{t:"Light",v:"#f1c7a5"},{t:"Warm",v:"#c98960"},{t:"Tan",v:"#a96d4b"},{t:"Deep",v:"#70452f"}],c.skin,"skin");
+ options("hairOptions",["Classic","Spiky","Curly","Buzz","Long"].map(x=>({t:x,v:x})),c.hair,"hair");
+ document.getElementById("hairColors").innerHTML=["#25212a","#171717","#8b512d","#d8b06a","#d9dce5","#d83b54"].map(x=>`<button class="swatch ${c.hairColor===x?"selected":""}" style="background:${x}" onclick="setChar('hairColor','${x}')"></button>`).join("");
+ options("accessoryOptions",["None","Cap","Headphones","Crown","Glasses","Beanie"].map(x=>({t:x,v:x})),c.accessory,"accessory");
+ options("topOptions",[{t:"Racing Blue",v:"#177bc0"},{t:"Red Jacket",v:"#bd334a"},{t:"Black Hoodie",v:"#222936"},{t:"White Tee",v:"#e6edf5"},{t:"Purple",v:"#744bd0"},{t:"Green",v:"#288a65"}],c.top,"top");
+ options("pantsOptions",[{t:"Black",v:"#202c40"},{t:"Denim",v:"#315b8a"},{t:"Grey",v:"#777f8b"},{t:"White",v:"#e3e8ee"}],c.pants,"pants");
+ options("shoeOptions",[{t:"White",v:"#f2f4f8"},{t:"Black",v:"#171c27"},{t:"Red",v:"#d74444"},{t:"Neon",v:"#a6e84e"}],c.shoe,"shoe");
+}
+function setChar(k,v){state.character[k]=v;renderAvatar()}
+function saveCharacter(){state.character.name=document.getElementById("driverName").value.trim()||"YOUR DRIVER";save();renderAvatar();toast("Karakter berhasil disimpan!")}
+function resetCharacter(){state.character={...defaults.character};renderAvatar();toast("Tampilan karakter direset")}
+function updateUI(){document.getElementById("money").textContent=fmt(state.money);document.getElementById("level").textContent=state.level;document.getElementById("homeRaces").textContent=state.races;document.getElementById("homeWins").textContent=state.wins;document.getElementById("homeXP").textContent=state.xp+" XP";document.getElementById("xpLabel").textContent=(state.xp%100)+" / 100 XP menuju level berikutnya";document.getElementById("xpBar").style.width=(state.xp%100)+"%";document.getElementById("profileName").textContent=state.character.name;document.getElementById("profileLevel").textContent=state.level;document.getElementById("profileRaces").textContent=state.races;document.getElementById("profileWins").textContent=state.wins}
+function addXP(n){state.xp+=n;while(state.xp>=state.level*100){state.xp-=state.level*100;state.level++;state.money+=300;toast("LEVEL UP! Bonus 300 coins!")}}
+let canvas=document.getElementById("game"),ctx=canvas.getContext("2d"),running=false,raf=0,playerX=180,traffic=[],dist=0,score=0,lives=3,last=0,spawn=0,speed=3,keys={left:false,right:false};
+function drawRoad(){ctx.fillStyle="#182a25";ctx.fillRect(0,0,360,520);ctx.fillStyle="#343b46";ctx.fillRect(48,0,264,520);ctx.fillStyle="#d5dbe0";ctx.fillRect(45,0,3,520);ctx.fillRect(312,0,3,520);ctx.strokeStyle="#e9e5bd";ctx.lineWidth=4;ctx.setLineDash([28,25]);ctx.lineDashOffset=-(dist%53);ctx.beginPath();ctx.moveTo(180,0);ctx.lineTo(180,520);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle="#263c33";for(let y=-20;y<540;y+=70){ctx.fillRect(10,y+(dist%70),22,5);ctx.fillRect(328,y+(dist%70),22,5)}}
+function drawCar(x,y,color,player=false){ctx.save();ctx.translate(x,y);ctx.fillStyle="#0008";ctx.fillRect(-13,12,30,43);ctx.fillStyle="#090d13";ctx.fillRect(-15,5,6,15);ctx.fillRect(10,5,6,15);ctx.fillRect(-15,34,6,15);ctx.fillRect(10,34,6,15);ctx.fillStyle=color;ctx.beginPath();ctx.roundRect(-13,0,26,52,7);ctx.fill();ctx.fillStyle=player?"#9fe9ff":"#253f53";ctx.fillRect(-9,10,18,15);ctx.fillStyle="#dceeff";ctx.fillRect(-9,3,5,3);ctx.fillRect(4,3,5,3);ctx.fillStyle="#fb3d55";ctx.fillRect(-9,45,5,3);ctx.fillRect(4,45,5,3);ctx.restore()}
+function drawIdle(){if(running)return;drawRoad();drawCar(playerX,425,state.carColor,true);ctx.fillStyle="#fff";ctx.font="bold 15px system-ui";ctx.textAlign="center";ctx.fillText("STREET LEGENDS",180,220);ctx.font="11px system-ui";ctx.fillStyle="#a8bfd5";ctx.fillText("PRESS START RACE",180,244)}
+function frame(t){if(!running)return;let dt=Math.min((t-last)/16.67||1,2);last=t;dist+=speed*dt;score=Math.floor(dist/5);if(keys.left)playerX-=4*dt;if(keys.right)playerX+=4*dt;playerX=Math.max(65,Math.min(295,playerX));spawn+=dt;if(spawn>48){spawn=0;let lane=[95,180,265][Math.floor(Math.random()*3)];traffic.push({x:lane,y:-60,color:["#e14c61","#e4b44e","#8d75df","#65a77c"][Math.floor(Math.random()*4)],speed:2+Math.random()*1.5})}
+traffic.forEach(o=>o.y+=(speed-o.speed+2)*dt);traffic=traffic.filter(o=>o.y<570);for(let o of traffic){if(!o.hit&&Math.abs(o.x-playerX)<27&&Math.abs(o.y-425)<42){o.hit=true;lives--;document.getElementById("lives").textContent=lives;if(lives<=0){endRace();return}}}
+drawRoad();traffic.forEach(o=>drawCar(o.x,o.y,o.color));drawCar(playerX,425,state.carColor,true);document.getElementById("distance").textContent=score;document.getElementById("score").textContent=score;raf=requestAnimationFrame(frame)}
+function startRace(){if(running)return;running=true;playerX=180;traffic=[];dist=0;score=0;lives=3;spawn=0;speed=3.4;last=performance.now();document.getElementById("lives").textContent="3";document.getElementById("raceMessage").textContent="Balapan berlangsung! Hindari kendaraan lain.";document.getElementById("startBtn").textContent="RACE RUNNING";cancelAnimationFrame(raf);raf=requestAnimationFrame(frame)}
+function endRace(){running=false;cancelAnimationFrame(raf);let reward=Math.max(50,Math.floor(score/2));state.races++;if(score>=500)state.wins++;state.money+=reward;addXP(Math.max(10,Math.floor(score/8)));save();document.getElementById("startBtn").textContent="RACE AGAIN";document.getElementById("raceMessage").textContent=`FINISH! Jarak ${score} m • Hadiah ${reward} coins. Tekan RACE AGAIN untuk bermain lagi.`;drawIdle();toast("Race selesai! +"+reward+" coins")}
+function bindHold(id,key){let b=document.getElementById(id);b.addEventListener("pointerdown",e=>{e.preventDefault();keys[key]=true;b.setPointerCapture(e.pointerId)});["pointerup","pointercancel","lostpointercapture"].forEach(ev=>b.addEventListener(ev,()=>keys[key]=false))}
+bindHold("leftBtn","left");bindHold("rightBtn","right");document.getElementById("startBtn").addEventListener("click",startRace);
+document.addEventListener("keydown",e=>{if(e.key==="ArrowLeft"||e.key==="a")keys.left=true;if(e.key==="ArrowRight"||e.key==="d")keys.right=true});document.addEventListener("keyup",e=>{if(e.key==="ArrowLeft"||e.key==="a")keys.left=false;if(e.key==="ArrowRight"||e.key==="d")keys.right=false});
+function resetAll(){if(!confirm("Hapus semua progres Street Legends?"))return;state=structuredClone(defaults);owned=[0];save();showPage("home");toast("Progress berhasil direset")}
+updateUI();renderCars();renderAvatar();renderCustom();drawIdle();
+</script>
+</body>
+</html>
